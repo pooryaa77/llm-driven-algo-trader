@@ -1,0 +1,33 @@
+================================================================================
+BOT STRATEGY SPECIFICATION & ARCHITECTURE
+================================================================================
+Bot Title:        Multimodal Chart Vision Trading Bot (Google Gemini 2.5 Pro)
+Category:         LLM-Based Algorithmic Trading Bot
+Instruments:      XAUUSD (Gold) / Technical Charts
+Execution Engine: MetaTrader 5 (MT5) / Python API
+================================================================================
+
+1. EXECUTIVE SUMMARY & STRATEGY OVERVIEW
+--------------------------------------------------------------------------------
+Dedicated multimodal chart analysis bot powered by Google's Gemini 2.5 Pro model via OpenRouter API.
+
+2. MATHEMATICAL & TECHNICAL FOUNDATION
+--------------------------------------------------------------------------------
+Feeds high-resolution chart images into Gemini 2.5 Pro to leverage its large context window and advanced spatial reasoning for technical pattern identification.
+
+3. ENTRY & EXIT EXECUTION RULES
+--------------------------------------------------------------------------------
+BUY/SELL based on Gemini 2.5 Pro's structured visual analysis output.
+
+4. RISK MANAGEMENT & POSITION SIZING
+--------------------------------------------------------------------------------
+Visual pivot-based stop loss and dynamic lot calculation.
+
+5. FILE STRUCTURE & SCRIPT ROLES
+--------------------------------------------------------------------------------
+autotrade_justchart_GEMINI.py, justchart.py, mt5_bootstrap.py.
+
+================================================================================
+Note: All credentials, passwords, and API keys have been sanitized and moved to
+environment variable lookups (MT5_LOGIN, MT5_PASSWORD, OPENROUTER_API_KEY).
+================================================================================

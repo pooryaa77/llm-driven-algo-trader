@@ -1,0 +1,104 @@
+import time, json
+from ..config import load_config
+from ..utils.logging import get_logger
+from ..utils.time_utils import wait_next_bar
+from ..utils.io import save_json, load_json
+from ..llm.openrouter_client import OpenRouterClient
+from ..news.fetcher import NewsFetcher
+from ..news.scorer import NewsScorer
+from ..market.mt5_client import MT5Client
+from ..market.features import build_chart_json, save_raw_chart_as_json
+from ..market.chart_plot import save_last50_png
+from ..planner.trade_planner import TradePlanner
+
+log = get_logger("auto_trader")
+
+class AutoTrader:
+    def __init__(self):
+        self.app, self.llm_cfg, self.news_cfg, self.mt5_cfg = load_config()
+        self.llm = OpenRouterClient(api_key=self.llm_cfg.api_key, base_url=self.llm_cfg.base_url)
+        self.fetcher = NewsFetcher()
+        self.mt5 = MT5Client()
+        self.scorer = NewsScorer(self.llm, self.llm_cfg.model)
+        self.planner = TradePlanner(self.llm, self.llm_cfg.model, self.app.interval, self.app.tick_size,
+                                    send_indicators=self.llm_cfg.send_indicators,
+                                    self_review=self.llm_cfg.self_review,
+                                    n_candidates=self.llm_cfg.n_candidates)
+
+    def _is_flat(self) -> bool:
+        poss=self.mt5.get_open_positions(self.app.symbol)
+        return len(poss)==0
+
+    def _decision_cycle(self):
+        log.info("Fetching news …")
+        items=self.fetcher.get_symbol_news(self.app.symbol, self.news_cfg.days, self.news_cfg.limit,
+                                           self.news_cfg.use_newsapi, self.news_cfg.newsapi_key)
+        save_json(self.app.news_enriched, items)
+
+        if self.llm_cfg.api_key:
+            compact=self.fetcher.to_llm_compact(items)
+            scores=self.scorer.score(compact, batch_size=25)
+            import pandas as pd
+            df_i=pd.DataFrame(items); df_s=pd.DataFrame(scores)
+            df=df_i.merge(df_s, on="url", how="left")
+            save_json(self.app.news_scored, json.loads(df.to_json(orient="records")))
+            if "label" in df.columns:
+                df_rel=df[df["label"].ne("irrelevant")].copy()
+            else:
+                df_rel=df
+            save_json(self.app.news_relevant, json.loads(df_rel.to_json(orient="records")))
+            log.info(f"Saved {len(df_rel)} relevant items.")
+        else:
+            log.warning("OPENROUTER_API_KEY missing; skipping scoring.")
+            save_json(self.app.news_relevant, items)
+
+        log.info("Fetching OHLC from MT5 …")
+        ohlc=self.mt5.get_ohlc(self.app.symbol, self.app.interval, days=30)
+        save_raw_chart_as_json(ohlc, self.app.chart_tehran)
+        try:
+            save_last50_png(ohlc, str(self.app.news_enriched.parent), ohlc.attrs.get("interval","1h"))
+        except Exception: pass
+
+        chart_json=build_chart_json(ohlc, tick_size=self.app.tick_size)
+        news_compact = []
+        try: news_compact = json.loads(self.app.news_relevant.read_text(encoding="utf-8"))
+        except Exception: pass
+        if news_compact and isinstance(news_compact, list):
+            # shrink to compact list for planner (top 10)
+            news_compact = self.fetcher.to_llm_compact(news_compact)[:10]
+
+        log.info("Calling LLM for trade plan …")
+        plan=self.planner.make_plan(chart_json, news_compact)
+        save_json(self.app.trade_plan, plan)
+        log.info(f"Plan: {plan}")
+
+        if plan["position"] not in {"long","short"} or not plan.get("tp"):
+            log.info("Neutral or incomplete plan; waiting next bar …")
+            wait_next_bar(self.app.interval)
+            return
+
+        side=plan["position"]; sl=float(plan["sl"]); tp1=float(plan["tp"][0])
+        try:
+            self.mt5.place_market_order(self.app.symbol, side=side, lots=self.app.fixed_lots,
+                                        sl=sl, tp=tp1, deviation=self.mt5_cfg.deviation, magic=self.mt5_cfg.magic)
+            log.info("Position opened.")
+        except Exception as e:
+            log.error(f"Order failed: {e}")
+
+    def run_forever(self):
+        log.info("Starting auto-trader loop.")
+        while True:
+            try:
+                if self._is_flat():
+                    self._decision_cycle()
+                else:
+                    log.info("Position open; monitoring …")
+                    time.sleep(20)
+            except KeyboardInterrupt:
+                log.info("Stopping on Ctrl+C"); break
+            except Exception as e:
+                log.exception(f"Loop error: {e}")
+                time.sleep(5)
+
+if __name__ == "__main__":
+    AutoTrader().run_forever()

@@ -1,0 +1,19 @@
+{
+  "symbol": "XAUUSD",
+  "interval": "15m",
+  "generated_at": "2025-10-01T15:15:35.590514+00:00",
+  "last_close": 3869.41,
+  "atr14": 9.02,
+  "tick_size": 0.01,
+  "png": "C:\\Users\\pooryahz\\Desktop\\Gamma\\PARALLEL\\justchart_gemini2.5pro\\xauusd_15m_last50.png",
+  "raw_json": "C:\\Users\\pooryahz\\Desktop\\Gamma\\PARALLEL\\justchart_gemini2.5pro\\XAUUSD_chart_tehran.json",
+  "side": "sell",
+  "entry": 3869.41,
+  "sl": 3880.23,
+  "tp": [
+    3842.36,
+    3852.1
+  ],
+  "confidence_pct": 70,
+  "rationale": "The market has demonstrated a significant bearish break of structure, followed by a minor pullback. I am entering a sell position in anticipation of trend continuation. The stop-loss is placed above the recent swing highs, providing a buffer against short-term volatility. The first take-profit target is set to ensure a risk-reward ratio greater than 1.5, targeting levels below the recent swing low. The second target is placed at a key historical support level."
+}

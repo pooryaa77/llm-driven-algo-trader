@@ -1,0 +1,18 @@
+{
+  "symbol": "XAUUSD",
+  "interval": "15m",
+  "generated_at": "2025-10-02T08:46:08.589811+00:00",
+  "last_close": 3875.29,
+  "atr14": 5.4,
+  "tick_size": 0.01,
+  "png": "C:\\Users\\pooryahz\\Desktop\\Gamma\\PARALLEL\\justchart_gpt5\\xauusd_15m_last50.png",
+  "raw_json": "C:\\Users\\pooryahz\\Desktop\\Gamma\\PARALLEL\\justchart_gpt5\\XAUUSD_chart_tehran.json",
+  "side": "buy",
+  "entry": 3875.1,
+  "sl": 3868.6,
+  "tp": [
+    3885.0
+  ],
+  "confidence_pct": 58,
+  "rationale": "Bullish 15m breakout: price closed near highs after clearing 3871–72 resistance with higher lows. Expect continuation next 3 candles. Enter near last close; SL below breakout/last swing low (~3869) to allow a retest. Target 3885 (prior intraday supply) for >1.5R."
+}

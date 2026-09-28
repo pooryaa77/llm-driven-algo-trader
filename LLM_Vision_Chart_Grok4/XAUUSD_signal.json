@@ -1,0 +1,18 @@
+{
+  "symbol": "XAUUSD",
+  "interval": "15m",
+  "generated_at": "2025-10-02T08:46:11.634016+00:00",
+  "last_close": 3869.63,
+  "atr14": 5.27,
+  "tick_size": 0.01,
+  "png": "C:\\Users\\pooryahz\\Desktop\\Gamma\\PARALLEL\\justchart_grok4\\xauusd_15m_last50.png",
+  "raw_json": "C:\\Users\\pooryahz\\Desktop\\Gamma\\PARALLEL\\justchart_grok4\\XAUUSD_chart_tehran.json",
+  "side": "buy",
+  "entry": 3869.63,
+  "sl": 3865.41,
+  "tp": [
+    3876.0
+  ],
+  "confidence_pct": 70,
+  "rationale": "The last few candles show higher lows (3864.43, 3864.64, 3866.24) and higher highs (3869.46, 3868.95, 3870.55), indicating short-term upward momentum. Expect continuation higher over next 3 candles. RR = 6.37 / 4.22 ≈ 1.51 > 1.5."
+}

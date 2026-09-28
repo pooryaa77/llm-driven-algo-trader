@@ -1,0 +1,18 @@
+{
+  "symbol": "XAUUSD",
+  "interval": "15m",
+  "generated_at": "2025-10-09T17:03:01.695243+00:00",
+  "last_close": 3968.38,
+  "atr14": 16.52,
+  "tick_size": 0.01,
+  "png": "C:\\Users\\pooryahz\\Desktop\\Gamma\\lastllmbot2\\xauusd_15m_last50.png",
+  "raw_json": "C:\\Users\\pooryahz\\Desktop\\Gamma\\lastllmbot2\\XAUUSD_chart_tehran.json",
+  "side": "sell",
+  "entry": 3968.38,
+  "sl": 3984.9,
+  "tp": [
+    3943.59
+  ],
+  "confidence_pct": 80,
+  "rationale": "Sharp downward momentum with successive lower lows and closes, indicating strong bearish trend. Recent candles show continued selling pressure. Expect further decline in the next 3 candles."
+}

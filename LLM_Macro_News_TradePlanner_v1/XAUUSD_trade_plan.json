@@ -1,0 +1,27 @@
+{
+  "position": "long",
+  "horizon": "1h",
+  "reliability_pct": 85,
+  "entry": 3686.43,
+  "sl": 3676.43,
+  "tp": [
+    3721.43,
+    3711.43,
+    3701.43
+  ],
+  "rationale": "The news sentiment is strongly bullish with multiple sources indicating expectations of a Fed rate cut, which is driving gold prices to historical highs. The recent price action supports this sentiment, with the last close at 3686.43, near the high of the recent range. A typical recent bar range is approximately 10 units, so setting the stop loss at 3676.43 (10 units below entry) is appropriate. The take profit levels are set to capture the bullish momentum, with TP1 at 15 units above entry, ensuring a risk-reward ratio of at least 1.5:1. The overall alignment of news and price action supports",
+  "generated_at": "2025-09-16T09:29:20.130636+00:00",
+  "symbol": "XAUUSD",
+  "last_close": 3686.43,
+  "context": {
+    "trend": "up",
+    "rsi14": 62.6,
+    "atr14": 6.79,
+    "levels": {
+      "hi_20": 3694.2,
+      "lo_20": 3637.05,
+      "hi_50": 3694.2,
+      "lo_50": 3626.69
+    }
+  }
+}

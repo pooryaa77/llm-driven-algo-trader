@@ -1,0 +1,18 @@
+{
+  "symbol": "XAUUSD",
+  "interval": "15m",
+  "generated_at": "2025-10-01T06:30:13.687847+00:00",
+  "last_close": 3861.84,
+  "atr14": 5.18,
+  "tick_size": 0.01,
+  "png": "C:\\Users\\pooryahz\\Desktop\\Gamma\\Orchestrator\\Orchestratorjustchart\\xauusd_15m_last50.png",
+  "raw_json": "C:\\Users\\pooryahz\\Desktop\\Gamma\\Orchestrator\\Orchestratorjustchart\\XAUUSD_chart_tehran.json",
+  "side": "sell",
+  "entry": 3861.84,
+  "sl": 3869.14,
+  "tp": [
+    3848.84
+  ],
+  "confidence_pct": 75,
+  "rationale": "The recent candles show a bearish trend with lower highs and lower lows, indicating selling pressure. The last close at 3861.84 is near the upper range of the recent candles, providing a good entry point for a sell. The ATR14 is 5.18, suggesting a reasonable stop loss around 7.3 points above the entry (1.4x ATR), at 3869.14. The target is set at 3848.84, which is more than 2 times the risk, ensuring a TP1/Risk > 1.5. This setup aligns with the current bearish momentum."
+}

@@ -1,0 +1,18 @@
+{
+  "symbol": "XAUUSD",
+  "interval": "15m",
+  "generated_at": "2025-09-28T12:53:12.174816+00:00",
+  "last_close": 3760.53,
+  "atr14": 4.46,
+  "tick_size": 0.01,
+  "png": "C:\\Users\\pooryahz\\Desktop\\Gamma\\Orchestrator\\xauusd_15m_last50.png",
+  "raw_json": "C:\\Users\\pooryahz\\Desktop\\Gamma\\Orchestrator\\XAUUSD_chart_tehran.json",
+  "side": "sell",
+  "entry": 3760.53,
+  "sl": 3768.53,
+  "tp": [
+    3746.53
+  ],
+  "confidence_pct": 70,
+  "rationale": "The recent candles show a strong upward movement, but the last few candles indicate a potential exhaustion with a pullback from the highs. The price has reached a resistance level around 3778-3780 and is now showing signs of reversal. The ATR14 is 4.46, suggesting a reasonable stop loss of 8 points above the entry, which is approximately 1.8x ATR. The target is set at 3746.53, which is a previous support level, providing a TP1/Risk ratio greater than 1.5."
+}

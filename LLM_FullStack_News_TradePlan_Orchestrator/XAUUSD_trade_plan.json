@@ -1,0 +1,34 @@
+{
+  "position": "neutral",
+  "horizon": "15m",
+  "reliability_pct": 50,
+  "entry": 3868.96,
+  "sl": 3875.44,
+  "tp": [
+    3858.59
+  ],
+  "rationale": "The news strongly supports a bullish sentiment for gold due to safe-haven demand amid US shutdown and weak job data, with multiple sources indicating record highs. However, the chart-only signal suggests a sell due to resistance around 3870-3875. This conflict between news and chart signal, along with the recent price action, suggests a neutral stance is more prudent to avoid potential losses from conflicting signals.",
+  "generated_at": "2025-10-01T07:53:16.291016+00:00",
+  "symbol": "XAUUSD",
+  "last_close": 3868.96,
+  "context": {
+    "trend": "up",
+    "rsi14": 58.35,
+    "atr14": 5.4,
+    "levels": {
+      "hi_20": 3874.13,
+      "lo_20": 3853.35,
+      "hi_50": 3875.58,
+      "lo_50": 3840.66
+    },
+    "chart_only_signal": {
+      "side": "sell",
+      "entry": 3868.96,
+      "sl": 3878.96,
+      "tp": [
+        3853.96
+      ],
+      "confidence_pct": 70
+    }
+  }
+}

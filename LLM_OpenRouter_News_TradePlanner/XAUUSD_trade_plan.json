@@ -1,0 +1,25 @@
+{
+  "position": "short",
+  "horizon": "15m",
+  "reliability_pct": 70,
+  "entry": 3667.46,
+  "sl": 3675.31,
+  "tp": [
+    3654.9
+  ],
+  "rationale": "The recent news predominantly indicates bearish sentiment for gold, with multiple reports of gold prices falling due to factors such as reduced demand and a stronger dollar. The chart shows a recent downtrend with lower highs and lower lows, supporting a short position. The entry is set at the last close of 3667.46, with a stop loss placed at 3671.46, approximately 4 units above the entry, which is a typical recent bar range. The take profit is set at 3659.46, targeting a risk-reward ratio of 2:1, which is greater than the required 1.5:1.",
+  "generated_at": "2025-09-18T09:29:45.243264+00:00",
+  "symbol": "XAUUSD",
+  "last_close": 3667.46,
+  "context": {
+    "trend": "down",
+    "rsi14": 62.89,
+    "atr14": 6.54,
+    "levels": {
+      "hi_20": 3669.34,
+      "lo_20": 3633.83,
+      "hi_50": 3671.95,
+      "lo_50": 3633.83
+    }
+  }
+}

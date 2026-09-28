@@ -1,0 +1,18 @@
+{
+  "symbol": "XAUUSD",
+  "interval": "15m",
+  "generated_at": "2025-10-10T20:12:09.421716+00:00",
+  "last_close": 4011.45,
+  "atr14": 9.86,
+  "tick_size": 0.01,
+  "png": "C:\\Users\\pooryahz\\Desktop\\Gamma\\Lastllmbot\\xauusd_15m_last50.png",
+  "raw_json": "C:\\Users\\pooryahz\\Desktop\\Gamma\\Lastllmbot\\XAUUSD_chart_tehran.json",
+  "side": "sell",
+  "entry": 4011.45,
+  "sl": 4021.31,
+  "tp": [
+    3996.65
+  ],
+  "confidence_pct": 70,
+  "rationale": "Price rejected at resistance around 4021, mirroring prior rejection at 4022 that led to a significant drop. The bearish closing candle indicates potential downside continuation over the next 3 candles."
+}

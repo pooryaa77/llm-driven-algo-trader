@@ -1,0 +1,33 @@
+================================================================================
+BOT STRATEGY SPECIFICATION & ARCHITECTURE
+================================================================================
+Bot Title:        Multimodal Chart Vision Trading Bot (xAI Grok-4)
+Category:         LLM-Based Algorithmic Trading Bot
+Instruments:      XAUUSD (Gold) / Technical Charts
+Execution Engine: MetaTrader 5 (MT5) / Python API
+================================================================================
+
+1. EXECUTIVE SUMMARY & STRATEGY OVERVIEW
+--------------------------------------------------------------------------------
+Dedicated multimodal chart analysis bot powered by xAI Grok-4 via OpenRouter API.
+
+2. MATHEMATICAL & TECHNICAL FOUNDATION
+--------------------------------------------------------------------------------
+Leverages Grok-4's multimodal capabilities for fast visual pattern recognition and momentum assessment on Gold charts.
+
+3. ENTRY & EXIT EXECUTION RULES
+--------------------------------------------------------------------------------
+BUY/SELL on Grok-4 visual signal confirmation.
+
+4. RISK MANAGEMENT & POSITION SIZING
+--------------------------------------------------------------------------------
+Dynamic risk lot sizing and automated error recovery.
+
+5. FILE STRUCTURE & SCRIPT ROLES
+--------------------------------------------------------------------------------
+autotrade_justchart_GROK4.py, justchart.py, mt5_bootstrap.py.
+
+================================================================================
+Note: All credentials, passwords, and API keys have been sanitized and moved to
+environment variable lookups (MT5_LOGIN, MT5_PASSWORD, OPENROUTER_API_KEY).
+================================================================================

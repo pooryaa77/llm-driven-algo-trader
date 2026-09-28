@@ -1,0 +1,33 @@
+================================================================================
+BOT STRATEGY SPECIFICATION & ARCHITECTURE
+================================================================================
+Bot Title:        Parallel Dual-Pipeline LLM Chart & News Engine
+Category:         LLM-Based Algorithmic Trading Bot
+Instruments:      XAUUSD & Forex / Multi-Timeframe
+Execution Engine: MetaTrader 5 (MT5) / Python API
+================================================================================
+
+1. EXECUTIVE SUMMARY & STRATEGY OVERVIEW
+--------------------------------------------------------------------------------
+High-performance trading engine that concurrently analyzes live technical charts and streaming financial news through parallel LLM workers.
+
+2. MATHEMATICAL & TECHNICAL FOUNDATION
+--------------------------------------------------------------------------------
+Runs two concurrent asynchronous pipelines: one monitoring real-time chart setups and the other digesting breaking economic news releases.
+
+3. ENTRY & EXIT EXECUTION RULES
+--------------------------------------------------------------------------------
+Confluence entry when news sentiment validates technical chart pattern breakouts.
+
+4. RISK MANAGEMENT & POSITION SIZING
+--------------------------------------------------------------------------------
+Rejects technical entries immediately preceding high-impact news (e.g. FOMC, NFP, CPI).
+
+5. FILE STRUCTURE & SCRIPT ROLES
+--------------------------------------------------------------------------------
+autotrade_openrouter.py, autotrade_openrouter2.py, newextractor2.py, newextractor3.py, news.py, tradeplan6.py, tradeplan7.py, mt5_bootstrap.py.py.
+
+================================================================================
+Note: All credentials, passwords, and API keys have been sanitized and moved to
+environment variable lookups (MT5_LOGIN, MT5_PASSWORD, OPENROUTER_API_KEY).
+================================================================================
